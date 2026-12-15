@@ -37,3 +37,7 @@ Both models predict the next token. Google took the base model through **supervi
 - The notebook uses [llama-cpp-python](https://github.com/abetlen/llama-cpp-python) with greedy decoding and a limit of 64 new tokens. The two 4-bit files are Maziyar Panahi’s conversions of [Gemma 2B base](https://huggingface.co/MaziyarPanahi/gemma-2b-GGUF) and [Gemma 2B instruct](https://huggingface.co/MaziyarPanahi/gemma-2b-it-GGUF). Their revisions and SHA-256 hashes are pinned in the notebook.
 
 The [MIT license](LICENSE) covers the original notebook and documentation. The model weights are downloaded separately and subject to [Google’s Gemma terms](https://gemma.ai/resources/terms/) and [prohibited use policy](https://gemma.ai/resources/prohibited-use/). This is an independent community resource.
+
+## Checking a change
+
+The [manual notebook test](https://github.com/zswaff/gemma-base-vs-instruct/actions/workflows/test-notebook.yml) runs the default prompt and both alternative experiments in one fresh CPU kernel. It checks the actual outputs and turn markers. It does not save model files or generated answers to GitHub.

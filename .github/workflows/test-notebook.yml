@@ -1,0 +1,21 @@
+name: Test notebook on CPU
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  notebook:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run all three comparisons in a fresh Jupyter kernel
+        run: |
+          python3 -m venv .venv
+          source .venv/bin/activate
+          python -m pip install -q ipykernel nbclient nbformat requests tqdm
+          python tests/test_notebook.py
