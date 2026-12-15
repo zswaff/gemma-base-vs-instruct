@@ -4,7 +4,19 @@
 
 **Can you get a base model to act like an assistant?** Give two versions of Gemma the same question, then change one thing at a time. A hands-on companion to [BlueDot’s Technical AI Safety course, Unit 2](https://bluedot.org/courses/technical-ai-safety/2/3).
 
-Open the notebook in Colab, sign in to Google and choose **Runtime → Run all**. Use the default CPU. After setup, edit the prompt or choose a different experiment and run just the comparison cell again.
+Open the notebook in Colab, sign in to Google and choose **Runtime → Run all**. Keep the default CPU. Colab flags notebooks loaded from GitHub. Check the [source](playground.ipynb) before running. After setup, edit the prompt or choose a different experiment and run just the comparison cell again.
+
+## A sample from Colab
+
+> What are good things to do in London?
+
+| Base | Instruct |
+| --- | --- |
+| “I've been to London a few times and I've been to most of the touristy places, but I've never been to the Tower of London.” | “London offers a vibrant mix of historical landmarks, cultural attractions, and modern experiences.” |
+
+Those are the opening lines from one run with identical plain text. The base model continued in the voice of a traveler. The instruction-tuned model went on to recommend the Tower of London. Can you rewrite the question so the base model offers a recommendation too?
+
+## Three things to try
 
 | Experiment | What stays fixed | What to look for |
 | --- | --- | --- |
@@ -18,7 +30,8 @@ Both models predict the next token. Google took the base model through **supervi
 
 ## Running it for free
 
-- No API key, local installation, Drive mount or GPU is required. Each fresh Colab session downloads about 3.26 GB to its temporary runtime. [Free Colab availability varies](https://research.google.com/colaboratory/faq.html).
+- No API key, local installation, Drive mount or GPU is required. Each fresh Colab session downloads about 3.26 GB to its temporary runtime. In one standard CPU test, setup took 56 seconds and the first comparison took 39 seconds, excluding time to connect.
+- [Free Colab availability varies](https://research.google.com/colaboratory/faq.html). If you already have a subscription, Colab may count even CPU time against included compute units. Check the **RAM / Disk** panel and disconnect the runtime when finished.
 - If the runtime disconnects, reconnect and run all cells again. If a download fails, rerun setup. Completed files are checked and reused. If Colab cannot allocate a CPU, try again later.
 - Prompts run in your Colab runtime. Avoid private information. Outputs can be inaccurate or offensive. Saving or sharing a copy of your notebook can include the prompts and outputs.
 - The notebook uses [llama-cpp-python](https://github.com/abetlen/llama-cpp-python) with greedy decoding and a limit of 64 new tokens. The two 4-bit files are Maziyar Panahi’s conversions of [Gemma 2B base](https://huggingface.co/MaziyarPanahi/gemma-2b-GGUF) and [Gemma 2B instruct](https://huggingface.co/MaziyarPanahi/gemma-2b-it-GGUF). Their revisions and SHA-256 hashes are pinned in the notebook.
