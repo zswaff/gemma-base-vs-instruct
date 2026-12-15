@@ -4,7 +4,7 @@
 
 **Can you get a base model to act like an assistant?** Give two versions of Gemma the same question, then change one thing at a time. A hands-on companion to [BlueDot’s Technical AI Safety course, Unit 2](https://bluedot.org/courses/technical-ai-safety/2/3).
 
-Open the notebook in Colab, sign in to Google and choose **Runtime → Run all**. Keep the default CPU. Colab flags notebooks loaded from GitHub. Check the [source](playground.ipynb) before running. After setup, edit the prompt or choose a different experiment and run just the comparison cell again.
+Open the notebook in Colab and follow **Start here**. You’ll run setup once, then use the second ▶ button each time you want to compare answers.
 
 ## A sample from Colab
 
